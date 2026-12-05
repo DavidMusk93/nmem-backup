@@ -42,6 +42,12 @@ real  0m0.121s
 7. **Record the snapshot instant** — the export's own `manifest.json.exported_at`, so
    anything written during the run is picked up next time (never the end-of-run time).
 
+## Status
+
+Personal infrastructure, published because the numbers above are reproducible and the
+diffing approach is reusable. Interfaces are stable enough to read, but there is no API
+compatibility promise across majors. Issues and PRs welcome.
+
 ## Install
 
 ```bash
@@ -87,6 +93,11 @@ Resolution order: `$OSTORE_TOKEN` → login keychain → config file (0600).
 The engine only speaks the small interface in
 [`nmem_backup/backends/base.py`](nmem_backup/backends/base.py) — ostore is one
 *method*, not the design. Adding S3/B2/restic is a single file.
+
+`ostore` here means a self-hosted HTTP object store (the author's) that exposes CAS
+hardlinks, chunk assembly, atomic directory commits and server-side retention. Anything
+without those primitives still works through the generic paths — `local` shows the
+minimum, and is what the test suite runs against.
 
 ## Usage
 
