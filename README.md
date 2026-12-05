@@ -52,7 +52,8 @@ nmem-backup doctor --migrate-token # move the token into the login keychain
 nmem-backup backup                 # first run creates a base
 ```
 
-No dependencies beyond Python 3.9+ and (for the `ostore` backend) `ssh`.
+No dependencies beyond Python 3.9+ (tested on 3.9 locally, 3.11–3.13 in CI) and,
+for the `ostore` backend, `ssh`.
 
 `install.sh` never writes a secret: it creates `~/.config/nmem-ostore-backup/config.json`
 with mode 0600 and tells you where the token should come from.

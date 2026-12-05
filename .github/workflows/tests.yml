@@ -9,8 +9,11 @@ jobs:
   unittest:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.9", "3.11", "3.12"]
+        # 3.9 is still supported (the code runs on macOS system python 3.9) but
+        # current runner images no longer ship it, so it is not in the matrix.
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
