@@ -1,5 +1,7 @@
 # nmem-backup
 
+[![tests](https://github.com/DavidMusk93/nmem-backup/actions/workflows/tests.yml/badge.svg)](https://github.com/DavidMusk93/nmem-backup/actions/workflows/tests.yml)
+
 Incremental, atomic snapshots of [Nowledge Mem](https://nowledgemem.com) — or of any
 directory of JSONL "families" — to a pluggable object store.
 
