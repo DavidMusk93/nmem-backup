@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.DS_Store
+# never commit local configuration or state
+config/*.json
+!config/config.example.json
+state/
+*.log

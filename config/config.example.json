@@ -1,0 +1,27 @@
+{
+  "backend": "ostore",
+  "ostore": {
+    "ssh_host": "cc",
+    "port": 18781,
+    "host": "127.0.0.1",
+    "remote_root": "nmem/v3",
+    "jobs": 4
+  },
+  "local": {
+    "root": "~/var/nmem-backup-store"
+  },
+  "token_source": "auto",
+  "nmem_url": "http://127.0.0.1:14242",
+  "backup_dir": "~/var/nmem-backups",
+  "state_dir": "~/var/nmem-backups/state",
+  "log_path": "~/var/nmem-backups/backup.log",
+  "base_days": 7,
+  "keep_bases": 2,
+  "keep_deltas": 240,
+  "keep_local_zips": 2,
+  "rebase_ratio": 0.35,
+  "chunk_size": 1048576,
+  "precheck": true,
+  "precheck_max_skip": 86400,
+  "freshness_max_age": 12600
+}

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nmem-backup"
+version = "4.0.0"
+description = "Incremental, atomic snapshots of Nowledge Mem to any object store"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "DavidMusk93"}]
+keywords = ["backup", "incremental", "deduplication", "object-storage", "nowledge-mem"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Archiving :: Backup",
+]
+dependencies = []
+
+[project.scripts]
+nmem-backup = "nmem_backup.cli:main"
+
+[tool.setuptools]
+packages = ["nmem_backup", "nmem_backup.backends"]
