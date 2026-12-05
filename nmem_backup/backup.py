@@ -13,7 +13,7 @@ import time
 import zipfile
 
 from . import index as idx
-from . import nmem
+from . import nmem, notify
 from .backends import open_backend
 from .config import Config, ensure_state_dir, write_private
 from .logutil import log
@@ -350,6 +350,16 @@ def run(cfg: Config, *, dry_run: bool = False, force_base: bool = False,
                            nmem.probe(cfg.nmem_url, time.strftime(
                                "%Y-%m-%dT%H:%M:%SZ", time.gmtime(started))))
         prune_local(cfg, cfg.get("keep_local_zips", 2))
+        if not noop:
+            notify.notify_edge(cfg, {
+                "kind": "base" if base_mode else "delta",
+                "snapshot": key_ts,
+                "remote_root": cfg.remote_root,
+                "records": diff.stats["records_upserted"],
+                "deleted": diff.stats["records_deleted"],
+                "files": diff.stats["files_changed"],
+                "bytes": uploaded,
+            })
         log("DONE ts=%s mode=%s uploaded=%dB elapsed=%.1fs"
             % (key_ts, "BASE" if base_mode else ("NOOP" if noop else "DELTA"),
                uploaded, time.time() - started))

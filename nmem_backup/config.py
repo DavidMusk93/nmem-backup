@@ -46,6 +46,9 @@ DEFAULTS: dict[str, Any] = {
     "state_dir": DEFAULT_STATE_DIR,
     "log_path": os.path.expanduser("~/var/nmem-backups/backup.log"),
     "keep_local_zips": 2,
+    "notify_url": "",
+    "notify_token_service": "nmem-edge-notify",
+    "notify_timeout": 5,
 }
 
 SECRET_KEYS = ("token",)
