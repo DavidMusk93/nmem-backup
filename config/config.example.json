@@ -22,6 +22,6 @@
   "rebase_ratio": 0.35,
   "chunk_size": 1048576,
   "precheck": true,
-  "precheck_max_skip": 86400,
+  "precheck_max_skip": 10800,
   "freshness_max_age": 12600
 }

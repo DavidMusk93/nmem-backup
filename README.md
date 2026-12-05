@@ -29,7 +29,8 @@ real  0m0.121s
 
 0. **Change probe** — `GET /fs/find?since=<snapshot>` + Working Memory `updated_at`.
    Quiet → exit, no export, no tunnel, no bytes. Guarded by `precheck_max_skip`
-   (24 h) so a quiet probe can never suppress backups for long.
+   (3 h) so a quiet probe can never suppress backups for long — this is also what
+   publishes relation-only edits, which `/fs/find` does not report.
 1. **Export** — `POST /data/export` (nmem only produces full archives).
 2. **Diff** — per-record digests, keyed by `id`/`memory_id`/`thread_id`/`event_id`
    (`start_id|end_id` for edges), with a `(size, mtime_ns)` stat cache so unchanged
@@ -77,7 +78,7 @@ tool refuses to run if it is world-readable; `--fix-perms` repairs it).
   "ostore": { "ssh_host": "cc", "port": 18781, "remote_root": "nmem/v3", "jobs": 4 },
   "local":  { "root": "~/var/nmem-backup-store" },
   "base_days": 7, "keep_bases": 2, "keep_deltas": 240,
-  "chunk_size": 1048576, "precheck": true, "precheck_max_skip": 86400,
+  "chunk_size": 1048576, "precheck": true, "precheck_max_skip": 10800,
   "freshness_max_age": 12600
 }
 ```

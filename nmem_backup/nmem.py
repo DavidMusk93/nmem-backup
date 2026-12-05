@@ -55,6 +55,10 @@ def probe(base: str, since_iso: str) -> dict:
     Returns ``{"changed": bool, "reason": str, "memories": n, "wm_updated_at": iso}``.
     A failing probe counts as "changed" so a broken nmem can never silently
     suppress a backup.
+
+    Blind spot: `/fs/find` reports memory writes, not relations. Creating a
+    semantic link changes no memory row and emits no feed event, so such an edit
+    only reaches the object store when `precheck_max_skip` forces an export.
     """
     result = {"changed": False, "reason": "", "memories": 0, "wm_updated_at": None}
     try:

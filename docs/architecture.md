@@ -31,6 +31,12 @@ the API instead: `GET /fs/find?since=<ts>&limit=5` (memory writes) and
 export is worth starting. A failing probe counts as "changed" — a broken nmem can never
 silently suppress a backup.
 
+Blind spot, bounded: `/fs/find` reports memory writes, not relations. A hand-made
+semantic link changes no memory row and emits no feed event, so it is invisible to
+the probe; `precheck_max_skip` (default 3 h) forces an export once the last one is
+older than that, which is how relation-only edits reach the store. Memory writes
+take the fast path (seconds), relations are bounded by that window.
+
 ### Records, not files
 
 A record is identified by `id` → `memory_id` → `thread_id` → `event_id` → `skill_id`,

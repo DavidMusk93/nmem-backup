@@ -40,7 +40,11 @@ DEFAULTS: dict[str, Any] = {
     "jobs": 4,
     "freshness_max_age": 3 * 3600 + 1800,
     "precheck": True,
-    "precheck_max_skip": 86400,
+    # The probe watches memory writes and Working Memory. Relation-only edits
+    # (e.g. a semantic link added by hand) are invisible to /fs/find and produce no
+    # feed event, so this bounds how long they can stay unpublished: a quiet cycle
+    # still forces a full export once the last one is older than this.
+    "precheck_max_skip": 10800,
     "token_source": "auto",
     "backup_dir": os.path.expanduser("~/var/nmem-backups"),
     "state_dir": DEFAULT_STATE_DIR,
